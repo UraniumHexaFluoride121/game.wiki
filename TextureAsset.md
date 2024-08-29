@@ -1,7 +1,6 @@
 # TextureAsset
 
-Texture assets are json files that provide the information required to load textures, such as the path or a transform. The origin of a texture
-is by default in the bottom left corner of a block, with X+ being right and Y+ being up. The origin can be changed using a transform with an offset in texture pixels, and scale can be used to stretch the image while keeping the origin unchanged, because the scaling is performed after the offsetting. 
+`TextureAsset` files provide the information required to load textures, such as the path or a transform. The origin of a texture is by default in the bottom left corner of a block, with X+ being right and Y+ being up. The origin can be changed using a transform with an offset in texture pixels, and scale can be used to stretch the image while keeping the origin unchanged, because the scaling is performed after the offsetting. 
 
 As an example, a 16x16 texture on applied to standard block with and `xOffset` of 8 and `yScale` of 2 will have its origin half a block more to the right (bottom center), and will extend 16 texture pixels to the right and 32 texture pixels upwards because of the y-scaling. 
 
