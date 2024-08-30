@@ -1,11 +1,11 @@
 ### AnimatedTexture
-`AnimatedTexture` provides a way to switch between a list of `Renderable` elements on a timer. By default, it loops through the elements in the order they appear in the array, but this can optionally be changed to pick a random frame from the array each time. It does not pass the game tick on to it's child elements, meaning that any `Renderable` that also implements `Tickable` is **not** supported. 
+`AnimatedTexture` provides a way to switch between a list of `Renderable` elements on a timer. By default, it loops through the elements in the order they appear in the array, but this can optionally be changed to pick a random frame from the array each time. Supports `RenderEventListener` and `Tickable` child elements.
 
 Additionally, a second array that allows for an initial start-up sequence that plays upon this texture receiving a `RenderEvent`. A list of `RenderEvent` which will trigger the sequence needs to be defined for it to play, as the `RenderEvent` will otherwise be ignored by the sequence. This sequence will play at the start of the animation, and, once done, it goes back to looping like normal. Here's an example with two initial frames and three main frames: 
 
-frame1 -> frame2 -> frame3 -> frame1 -> [`onSwitchTo` event] -> initialFrame1 -> initialFrame2 -> frame1 -> frame2 -> frame3 -> frame1 -> frame2
+frame1 -> frame2 -> frame3 -> frame1 -> [`RenderEvent`] -> initialFrame1 -> initialFrame2 -> frame1 -> frame2 -> frame3 -> frame1 -> frame2
 
-Initial frames are ignored if `pickRandomFrame` is enabled. Upon receiving a `RenderEvent`, it will always be passed to the currently active element, even if the `RenderEvent` also happens to trigger the initial sequence. 
+Initial frames are ignored if `pickRandomFrame` is enabled. Upon receiving a `RenderEvent`, it will always be passed to the currently active element, even if the `RenderEvent` also happens to trigger the initial sequence. Game ticks will also be passed to the active element, meaning that `Tickable` elements are supported.
 
 ***
 
@@ -114,8 +114,8 @@ Randomly switch to one of two frames every half second
 ```mermaid
 graph TD;
     A("Renderable")-->B("AnimatedTexture");
-    C("Tickable")-->D("AnimatedTickable");
-    D-->B
+    C("Tickable")-->B;
+    D("RenderEventListener")-->B;
     style A color:#FFFFFF, fill:#253627, stroke:#548F58
     style B color:#FFFFFF, fill:#25324C, stroke:#5184EB
     style C color:#FFFFFF, fill:#253627, stroke:#548F58
