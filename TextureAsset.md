@@ -21,18 +21,18 @@ As an example, a 16x16 texture on applied to standard block with and `xOffset` o
 Simple image with no transform:
 ```json
 {
-    "path": "example-folder/example-image.png"
+  "path": "example-folder/example-image.png"
 }
 ```
 
 Image with `xOffset` and `yScale`:
 ```json
 {
-    "path": "example-folder/example-image.png",
-    "transform": {
-        "xOffset": 6,
-        "yScale": 1.5
-    }
+  "path": "example-folder/example-image.png",
+  "transform": {
+    "xOffset": 6,
+    "yScale": 1.5
+  }
 }
 ```
 
