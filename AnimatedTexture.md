@@ -1,11 +1,11 @@
 ### AnimatedTexture
 `AnimatedTexture` provides a way to switch between a list of `Renderable` elements on a timer. By default, it loops through the elements in the order they appear in the array, but this can optionally be changed to pick a random frame from the array each time. It does not pass the game tick on to it's child elements, meaning that any `Renderable` that also implements `Tickable` is **not** supported. 
 
-Additionally, a second array that allows for an initial start-up sequence that plays upon this texture being switched to by an animation that supports the `onSwitchTo` event. See AnimatedTickable for more information about the `onSwitchTo` event. This sequence will play at the start of the animation, and, once done, it goes back to looping like normal. Here's an example with two initial frames and three main frames: 
+Additionally, a second array that allows for an initial start-up sequence that plays upon this texture receiving a `RenderEvent`. A list of `RenderEvent` which will trigger the sequence needs to be defined for it to play, as the `RenderEvent` will otherwise be ignored by the sequence. This sequence will play at the start of the animation, and, once done, it goes back to looping like normal. Here's an example with two initial frames and three main frames: 
 
 frame1 -> frame2 -> frame3 -> frame1 -> [`onSwitchTo` event] -> initialFrame1 -> initialFrame2 -> frame1 -> frame2 -> frame3 -> frame1 -> frame2
 
-Initial frames are ignored if `pickRandomFrame` is enabled.
+Initial frames are ignored if `pickRandomFrame` is enabled. Upon receiving a `RenderEvent`, it will always be passed to the currently active element, even if the `RenderEvent` also happens to trigger the initial sequence. 
 
 ***
 
@@ -27,6 +27,10 @@ Initial frames are ignored if `pickRandomFrame` is enabled.
          - string `type`, the class name of the `renderable` to be loaded (required)
 
          - string `path`, the path to the json file of that `renderable` (required)
+
+     - array `startInitialEvents`, the list of `RenderEvent` that will trigger the initial sequence (optional, default value: empty list)
+
+       - strings with the name of each `RenderEvent`
 
      - float `frameDuration`, the time (in seconds) that each frame is shown before switching (required)
 
@@ -57,7 +61,7 @@ Loop through a sequence of three frames
 }
 ```
 
-Two initial frames and a loop of two frames
+Two initial frames that trigger `onSwtichTo` and a loop of two frames
 ```json
 {
   "renderables": [
@@ -79,6 +83,9 @@ Two initial frames and a loop of two frames
       "type": "TextureAsset",
       "path": "sequence/initialFrame2.json"
     }
+  ],
+  "startInitialEvents": [
+    "onSwitchTo"
   ],
   "frameDuration": 0.5
 }
