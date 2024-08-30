@@ -1,7 +1,7 @@
 ### AnimatedTexture
 `AnimatedTexture` provides a way to switch between a list of `Renderable` elements on a timer. By default, it loops through the elements in the order they appear in the array, but this can optionally be changed to pick a random frame from the array each time. It does not pass the game tick on to it's child elements, meaning that any `Renderable` that also implements `Tickable` is **not** supported. 
 
-Additionally, a second array that allows for an initial start-up sequence that plays upon this texture being switched to by an `onSwitchTo` event. An example of such an event might be when the player jumps, and switches to the "jump" animation while sending an `onSwitchTo` event to the jump animation. This sequence will play at the start of the animation, and, once done, it goes back to looping like normal. Here's an example with two initial frames and three main frames: 
+Additionally, a second array that allows for an initial start-up sequence that plays upon this texture being switched to by an animation that supports the `onSwitchTo` event. See AnimatedTickable for more information about the `onSwitchTo` event. This sequence will play at the start of the animation, and, once done, it goes back to looping like normal. Here's an example with two initial frames and three main frames: 
 
 frame1 -> frame2 -> frame3 -> frame1 -> [`onSwitchTo` event] -> initialFrame1 -> initialFrame2 -> frame1 -> frame2 -> frame3 -> frame1 -> frame2
 
