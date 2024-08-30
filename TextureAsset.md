@@ -17,7 +17,7 @@ As an example, a 16x16 texture on applied to standard block with and `xOffset` o
 
 ***
 
-### Example files
+### Example Files
 Simple image with no transform:
 ```json
 {
