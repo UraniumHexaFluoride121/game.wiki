@@ -9,10 +9,15 @@ As an example, a 16x16 texture on applied to standard block with and `xOffset` o
 ### Structure
 * Root (object)
      - string `path`, the path to the image file used by this texture (required)
+
      - object `transform`, contains scale and offset (in texture pixels) for the texture (optional)
+
        - float `xOffset` (optional, default value: 0)
+
        - float `yOffset` (optional, default value: 0)
+
        - float `xScale` (optional, default value: 1)
+
        - float `yScale` (optional, default value: 1)
 
 ***
