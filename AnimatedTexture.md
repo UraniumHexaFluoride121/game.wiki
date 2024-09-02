@@ -14,19 +14,19 @@ Initial frames are ignored if `pickRandomFrame` is enabled. Upon receiving a `Re
 * Root (object)
      - array `renderables`, the list of renderables to switch between (required)
 
-       - objects containing the `renderable` to load (requires > 0)
+       - objects containing the `Renderable` to load (requires > 0)
 
-         - string `type`, the class name of the `renderable` to be loaded (required)
+         - string `type`, the class name of the `Renderable` to be loaded (required)
 
-         - string `path`, the path to the json file of that `renderable` (required)
+         - string `path`, the path to the json file of that `Renderable` (required)
 
      - array `initial`, the list of renderables used as the initial sequence (optional, default value: empty list)
 
-       - objects containing the `renderable` to load
+       - objects containing the `Renderable` to load
 
-         - string `type`, the class name of the `renderable` to be loaded (required)
+         - string `type`, the class name of the `Renderable` to be loaded (required)
 
-         - string `path`, the path to the json file of that `renderable` (required)
+         - string `path`, the path to the json file of that `Renderable` (required)
 
      - array `startInitialEvents`, the list of `RenderEvent` that will trigger the initial sequence (optional, default value: empty list)
 
