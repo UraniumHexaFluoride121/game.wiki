@@ -18,3 +18,25 @@ The `level.json` file is where all the primary level data is stored. This includ
      - array `blocks`, a list of strings with the path to the block definitions (required)
 
        - strings containing the block definition files
+
+***
+
+### Example Files
+
+A level with one level section and three blocks defined
+
+```json
+{
+  "insertedSections": [
+    {
+      "path": "example_level_section.json",
+      "heightOffset": 5
+    }
+  ],
+  "blocks": [
+    "player.json",
+    "example_block_1.json",
+    "example_block_2.json"
+  ]
+}
+```
