@@ -1,5 +1,7 @@
 ### AnimatedTexture
-`AnimatedTexture` provides a way to switch between a list of `Renderable` elements on a timer. By default, it loops through the elements in the order they appear in the array, but this can optionally be changed to pick a random frame from the array each time. Supports `RenderEventListener` and `Tickable` child elements.
+`AnimatedTexture` provides a way to switch between a list of `Renderable` elements on a timer. By default, it loops through the elements in the order they appear in the array, but this can optionally be changed to pick a random frame from the array each time. Supports `RenderEventListener` and `Tickable` child elements. 
+
+Whenever a new element is shown (random mode or not) an `onSwitchTo` event will be sent to the new element, if it's a `RenderEventListener`. This only happens when a _different_ element is picked, meaning that if the same element gets picked twice (in random mode for example) the event will only trigger for the first time it get picked.
 
 Additionally, a second array that allows for an initial start-up sequence that plays upon this texture receiving a `RenderEvent`. A list of `RenderEvent` which will trigger the sequence needs to be defined for it to play, as the `RenderEvent` will otherwise be ignored by the sequence. This sequence will play at the start of the animation, and, once done, it goes back to looping like normal. Here's an example with two initial frames and three main frames: 
 
