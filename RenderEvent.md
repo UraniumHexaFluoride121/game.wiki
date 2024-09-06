@@ -5,7 +5,7 @@ Here's a list of all currently defined events and when they are triggered:
 
 * Triggered by `Renderable` objects in the texture system
 
-     - `onSwitchTo`, triggered by `EventSwitcherTexture` for a child texture when it is switched to.
+     - `onSwitchTo`, triggered by `EventSwitcherTexture` or `AnimatedTexture` for a child texture when it is switched to.
 
 * PhysicsObject-specific events:
 
