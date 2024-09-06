@@ -3,7 +3,9 @@ Used to communicate with the animation / texture system when the game state chan
 
 Here's a list of all currently defined events and when they are triggered:
 
-* `onSwitchTo`, currently unused
+* Triggered by `Renderable` objects in the texture system
+
+     - `onSwitchTo`, triggered by `EventSwitcherTexture` for a child texture when it is switched to.
 
 * PhysicsObject-specific events:
 
