@@ -11,7 +11,7 @@ The `level.json` file is where all the primary level data is stored. This includ
 
        - objects containing level section data
 
-         - string `path`, the path to the json file containing the level section (required)
+         - string `path`, the path to the json file containing the `LevelSection` (required)
 
          - integer `heightOffset`, the number of blocks above the ground to place the level section (required, must be >= 0)
 
