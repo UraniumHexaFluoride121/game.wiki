@@ -93,11 +93,12 @@ A background block:
 ```json
 {
   "name": "example_background_block",
+  "layer": "background",
   "texture": {
     "path": "example_texture.json",
     "type": "TextureAsset",
-    "order": "textureBackground"
-  }
+    "order": "background"
+  },
   "hasCollision": false
 }
 ```
