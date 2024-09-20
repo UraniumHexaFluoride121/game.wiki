@@ -6,4 +6,6 @@ Here's the current list of all `ObjectLayer`:
 
 * `dynamic` (do not use)
 
+* `background`
+
 * `foreground`
