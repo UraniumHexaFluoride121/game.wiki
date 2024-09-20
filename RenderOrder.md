@@ -3,7 +3,9 @@ The order in which a `Renderable` is rendered is determined by its `RenderOrder`
 
 Here's the current list of render order values, where the values higher up are rendered first, meaning that they appear are further back:
 
-* `background`, reserved for the solid colour background, and may not be used by other `Renderable` objects
+* `solidColourBackground`, reserved only for the solid colour background, and may not be used by other `Renderable` objects
+
+* `background`, intended to be used by non-collision static blocks behind the player
 
 * `player`, used for the player
 
