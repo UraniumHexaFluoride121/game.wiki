@@ -46,6 +46,9 @@ An X-offset to the right can be achieved by simply adding blank spaces to the st
 
 The Y-level the blocks get placed on is by default as low as possible. The bottom row is placed just above the world floor, with all subsequent rows being stacked on top of it, each one being one block higher up than the next. When using `LevelSection` in the `level.json` file, a `heightOffset` can be defined. A `heightOffset` of 5, for example, will place all the blocks 5 blocks higher up. Negative offsets are not allowed since this would result in the blocks being beneath the floor.
 
+> [!IMPORTANT]
+> There needs to be a `player` block included in one of the level sections. While the game theoretically supports multiple `player` blocks being in play simultaneously, it is generally not recommended to have more than one.
+
 ***
 
 ### Structure
