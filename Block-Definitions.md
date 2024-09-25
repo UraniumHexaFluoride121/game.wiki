@@ -5,6 +5,9 @@ The hit box optionally defined in the block file has its origin in the bottom le
 
 The mass parameter is only applicable for blocks with a `BlockType` that creates a `PhysicsObject` block. It is expected that the player have the default mass of 1, although this is not a requirement. Changing the mass will affect the jump height, but not the player speed as the acceleration applied ignores mass.
 
+> [!IMPORTANT]
+> Block names may only contain alphabetical characters (upper and lower case) as well as underscores `_` and hyphens `-`.
+
 ***
 
 ### Structure
