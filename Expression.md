@@ -34,7 +34,7 @@ Another function that `ConnectedTexture` expressions have access to is the `bloc
 > [!NOTE]
 > Certain functions, like `block`, can return a `null` value. The `block` function returns `null` if no block was found at the specified position and layer. When accessing a field from a `null` value, we will also get a `null` value. So, if `block[u]` happens to return `null`, then `block[u].name` will also return `null`.
 
-### Operators
+### Comparison Operators
 
 There are many cases we want to be able to compare different values, for example to check if the name of the block above is equal to a predefined value. We might want to check if the block above is a `stone` block or not. We do this with the equals operator, which has two valid ways of writing it, `=` and `==`. In the scenario above, we would write `block[u].name = stone`. As mentioned previously, `block[u]` is the block object above, `block[u].name` is the name of the block above (as a string). `stone` is interpreted as a `string` as it has no predefined value, and the equals operator then checks if they are equal or not, returning `true` or `false`. In pseudo code form, the expression says "return whether the name of block[u] is equal to `stone`". There is also a "not equal" operator (written `!=`) that returns `true` if the two objects are _not_ equal and `false` if the are equal. `block[u].name != stone` checks if the block above on the same layer is not stone. These two operators can compare anything, for example numbers, strings, objects and `null` values. Comparing different object types will give the result that the objects are not equal. In the `block[u].name = stone` example, it will return false not only if `block[u]` isn't a stone block, but also if `block[u]` is `null`.
 
@@ -42,3 +42,24 @@ There are many cases we want to be able to compare different values, for example
 > While the equals and not equals operators can compare anything, be careful comparing certain objects as it may have a different outcome than you'd expect. In general, you can compare any data types, including boolean values (`true` and `false`), numbers, and strings. Comparing objects, such as `BlockLike`, is different depending on the object type. By default, objects will only count as being equal each other if they are the _same_ object, not if they're _identical_ objects. So, `block[u] = block[d]` is never going to return true unless both are `null`. Even if both are `stone` blocks, they are _different_ `stone` blocks in different parts of the computers memory. `this = this` is always going to return true, as we are comparing an object to itself. 
 >
 > There are, however, objects that support comparing when identical. This has to be explicitly added, and examples include `position` objects (are equal as long as the `x` and `y` position of both `position` objects are equal) and `string`, which is technically an object and not a data type. It's designed to function as close to a data type as possible though, and therefore will compare as equal as long as the contents of both strings are equal.
+
+### Arithmetic Operators
+
+When working with numbers, you'll have access to the four basic arithmetic operations, multiplication `*`, division `/`, addition `+` and subtraction `-`. They work the same way that they do in math, with the same priority and all, with the exception of division. Since only integers are supported, dividing 5 by 2 doesn't really work as you'd get 2.5. Instead, the decimal part is simply discarded, leaving us with 2. 
+
+There are also parentheses, and they work not only on numbers but on other operators as well. More on this in the next section.
+*
+### Boolean Operators
+
+There are also special operators for boolean values, not just numbers. The big three, which are the ones supported here, are (in order of priority) the `not` operator, the `and` operator, and the `or` operator. 
+
+The `not` operator is the simplest, it takes the value in front of it and inverts it. `not true`, for example, has a value of `false`. It can also be written (and usually is) with an exclamation mark ´!´, which typically goes right next to the value to be inverted, without a space: `!true`. Here's a practical example `!existsBlock[r]`, which returns `true` if there does not exist a block to the right, instead of if there does exist a block there. 
+
+The `and` operator takes the two values on either side, and returns a `true` only if both the other values are `true`. ´existsBlock[l] and existsBlock[r]´ returns true only is there is both a block to the left AND right. The operator can also be written with a single or double ampersand, `&` or `&&`. 
+
+The `or` operator works just like the and operator except that if returns true if _either one_ of the values is true. ´existsBlock[l] or existsBlock[r]´ returns true if there is a block to the left OR to the right. It too, has alternate ways of writing it, with single or double vertical lines, `|` or `||`.
+
+> [!IMPORTANT]
+> Parentheses are especially important when dealing with boolean operators. If we have two boolean values, `a` and `b`, then `!a & b` is very different from `!(a & b)`. The first will return true if `a` is false and `b` is true, the other will return true as long as `a` and `b` are not true at the same time. 
+> 
+> If we instead have three values, `a`, `b` and `c`, then `a & b | c` is different from `a & (b | c)`. The
