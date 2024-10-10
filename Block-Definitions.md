@@ -16,31 +16,31 @@ The mass parameter is only applicable for blocks with a `BlockType` that creates
 
      - string `name`, the name used to refer to this block in other json files (required, there must always be exactly one block named "player")
 
-       - string `type`, the `BlockType` that this block have (optional, default value: "static_block")
+     - string `type`, the `BlockType` that this block have (optional, default value: "static_block")
 
-       - string `layer`, the `ObjectLayer` that the block will be placed on (optional, default value: "foreground")
+     - string `layer`, the `ObjectLayer` that the block will be placed on (optional, default value: "foreground")
 
-       - boolean `hasCollision`, whether the block has collision (optional, default value: true)
+     - boolean `hasCollision`, whether the block has collision (optional, default value: true)
 
-       - float `mass`, the mass of the block (optional, default value: 1)
+     - float `mass`, the mass of the block (optional, default value: 1)
 
-       - object `texture`, the object containing the `Renderable` for this block
+     - object `texture`, the object containing the `Renderable` for this block
 
-         - string `type`, the class name of the `Renderable` to be loaded (required)
+       - string `type`, the class name of the `Renderable` to be loaded (required)
 
-         - string `path`, the path to the json file of that `Renderable` (required)
+       - string `path`, the path to the json file of that `Renderable` (required)
 
-         - string `order`, the `RenderOrder` this `Renderable` is placed on
+       - string `order`, the `RenderOrder` this `Renderable` is placed on
 
-       - object `hitBox`, the size of the hit box this block will have (optional)
+     - object `hitBox`, the size of the hit box this block will have (optional)
 
-         - float `right` (optional, default value: 16)
+       - float `right` (optional, default value: 16)
 
-         - float `up` (optional, default value: 16)
+       - float `up` (optional, default value: 16)
 
-         - float `left` (optional, default value: 0)
+       - float `left` (optional, default value: 0)
 
-         - float `down` (optional, default value: 0)
+       - float `down` (optional, default value: 0)
 
 > [!NOTE]
 > Any non-static block will automatically have `layer` set to `dynamic` and `hasCollision` set to `true`, even if another value is specified
