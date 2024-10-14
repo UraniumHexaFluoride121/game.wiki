@@ -127,9 +127,9 @@ Remember that the grids do not have to be the same size and the keys do not have
       "p           ----              "
     ],
     "key": {
-      "-": "test",
       "p": "player",
-      "#": "static_example"
+      "-": "example_block_1",
+      "#": "example_block_2"
     }
   },
   {
@@ -143,7 +143,7 @@ Remember that the grids do not have to be the same size and the keys do not have
       "                              "
     ],
     "key": {
-      "#": "static_example"
+      "#": "example_block_1"
     }
   }
 ]
