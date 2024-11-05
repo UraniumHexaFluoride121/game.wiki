@@ -21,7 +21,7 @@
 Two images stacked on top of each other
 ```json
 {
-  "renderables" [
+  "renderables": [
     {
       "type": "TextureAsset",
       "path": "example_texture_1.json"
