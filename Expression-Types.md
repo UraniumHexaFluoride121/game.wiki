@@ -12,11 +12,15 @@ There are, however, certain predefined values and functions that are available t
 * `null`, a `null` value.
 
 ### Functions
-* `pos`, a function returning a `position` object.
+* `pos[]`, a function returning a `position` object.
 
      - Argument 1, a number representing the `x`-value of the position.
 
      - Argument 2, a number representing the `y`-value of the position.
+
+* `distanceToBorder[]`, this function calculates the distance from the world border on the `x`-axis for a given `position` or `x`-coordinate. Using this avoids hard-coding the level width when writing expressions. Returns a number representing the number of blocks away from the `x`-axis world border. Not intended to be used for values outside the world border.
+
+     - Argument 1, either a number representing the `x`-coordinate, or a `position` that the function can then use the `x`-coordinate of
 
 ***
 
@@ -30,20 +34,50 @@ As detailed in the `Expression` tutorial page, `ConnectedTexture` expressions ar
 * `this`, the block being evaluated, as a `BlockLike` object.
 
 ### Functions
-* `block`, a function returning a `BlockLike` object from the specified position and layer. If no block is found, returns `null`.
+* `block[]`, a function returning a `BlockLike` object from the specified position and layer. If no block is found, returns `null`.
 
      - Argument 1, a `position` specifying which level coordinate to retrieve the block from.
 
      - Argument 2 (optional), a `string` containing the name of the `ObjectLayer` to retrieve the block from. If not included, will retrieve the block from the same layer as the evaluated block is on (defaults to `this.layer`). 
 
-* `existsBlock`, a function that returns `true` or `false` based off if there exists any block at a specified position.
+* `existsBlock[]`, a function that returns `true` or `false` based off if there exists any block at a specified position.
 
      - Argument 1, a `position` specifying which level coordinate to check for a block at.
 
      - All subsequent arguments (optional), accepts an arbitrary number of `string` arguments containing the name of the `ObjectLayer` to check. If any of the specified layers contain a block, will return `true`. If no such arguments specifying layers are provided, will check all layers for blocks.
 
-* `existsBlockWithCollision`, a function that returns `true` or `false` based off if there exists any block at a specified position, that has collision enabled.
+* `existsBlockWithCollision[]`, a function that returns `true` or `false` based off if there exists any block at a specified position, that has collision enabled.
 
      - Argument 1, a `position` specifying which level coordinate to check for a block at.
 
      - All subsequent arguments (optional), accepts an arbitrary number of `string` arguments containing the name of the `ObjectLayer` to check. If any of the specified layers contain a block with collision, will return `true`. If no such arguments specifying layers are provided, will check all layers for blocks.
+
+***
+
+## ResolverCondition
+
+This type of expression is used by the procedural generator by `LMTUnresolvedElement` to determine which `LMTResolvedElement` it should become. It is evaluated by the `LayoutMarker` needing to be resolved, and should always return a boolean that determines whether the specified resolved element type should be picked or not. 
+
+### Predefined Values
+* `this`, the `LayoutMarker` being resolved.
+
+* `region`, a `string` with the name of the region that the layout marker currently being resolved is in.
+
+### Functions
+* `posOffset[]`, returns a `position` offset from the position of the layout marker currently being evaluated. 
+
+     - Argument 1, a number representing the `x`-value offset from the layout marker position.
+
+     - Argument 2, a number representing the `y`-value offset from the layout marker position.
+
+* `testCollision[]`, returns a boolean value depending on whether a hit box from a specified `from` position to a specified `to` position with a `BoundType` is colliding with the hit boxes of the surrounding `LayoutMarker` objects. Collisions follow the same rules as regular `LayoutMarker` collision checks.
+
+     - Argument 1, a `position` representing the bottom left corner of the hit box.
+
+     - Argument 2, a `position` representing the top right corner of the hit box.
+
+     - Argument 3, a `string` with the name of the `BoundType` to test the hit box against.
+
+* `rand[]`, returns a `true` or `false` value based on the probability provided. The probability should range between 0 (always returns `false`) and 1 (always returns `true`). Uses `PROCEDURAL` as it's random source.
+
+     - Argument 1, a number representing the probability of returning `true`, between 0 and 1.
