@@ -44,7 +44,7 @@ All objects that have fields and what those field are can be found at the `Expre
 
 There are many cases we want to be able to compare different values, for example to check if the name of the block above is equal to a predefined value. We might want to check if the block above is a `stone` block or not. We do this with the equals operator, which has two valid ways of writing it, `=` and `==`. In the scenario above, we would write `block[u].name = stone`. As mentioned previously, `block[u]` is the block object above, `block[u].name` is the name of the block above (as a `string`). `stone` is interpreted as a `string` as it has no predefined value, and the equals operator then checks if they are equal or not, returning `true` or `false`. 
 
-In pseudo code form, the expression says "return whether the name of block[u] is equal to `stone`". There is also a "not equal" operator (written `!=`) that returns `true` if the two objects are _not_ equal and `false` if the are equal. `block[u].name != stone` checks if the block above on the same layer is specifically _not_ stone. These two operators can compare anything, for example numbers, strings, objects and `null` values. Comparing different object types will give the result that the objects are not equal. 
+In pseudo code form, the expression says "return whether the name of `block[u]` is equal to `stone`". There is also a "not equal" operator (written `!=`) that returns `true` if the two objects are _not_ equal and `false` if the are equal. `block[u].name != stone` checks if the block above on the same layer is specifically _not_ stone. These two operators can compare anything, for example numbers, strings, objects and `null` values. Comparing different object types will give the result that the objects are not equal. 
 
 Comparing `existsBlock[u] = stone` will return false, as `existsBlock` always has a boolean (`true` / `false`) value, and `stone` is a `string` value. In the `block[u].name = stone` example, it will return false not only if `block[u]` isn't a stone block, but also if `block[u]` is `null`.
 
@@ -53,11 +53,23 @@ Comparing `existsBlock[u] = stone` will return false, as `existsBlock` always ha
 >
 > There are, however, objects that support comparing when identical. This has to be explicitly added, and examples include `position` objects (are equal as long as the `x` and `y` position of both `position` objects are equal) and `string`, which is technically an object and not a data type. It's designed to function as close to a data type as possible though, and therefore will compare as equal as long as the contents of both strings are equal.
 
+Similar to how the `=` and `!=` operators work, there are also operators to compare numbers specifically. These include:
+
+* `>` Greater than
+
+* `>=` Greater than or equal
+
+* `<` Lesser than
+
+* `<=` Lesser than or equal
+
+These operators work only on numbers and will throw an error if given other value types.
+
 ***
 
 ### Arithmetic Operators
 
-When working with numbers, you'll have access to the four basic arithmetic operations, multiplication `*`, division `/`, addition `+` and subtraction `-`. They work the same way they do in math, with the same priority and all, with the exception of division. Since only integers are supported, dividing 5 by 2 doesn't really work as you'd get 2.5. Instead, the decimal part is simply discarded, leaving us with 2. 
+When working with numbers, you'll have access to the four basic arithmetic operations, multiplication `*`, division `/`, addition `+` and subtraction `-`. They work the same way they do in math, with the same priority and all, with the exception of division. Float values are supported, meaning that dividing 5 by 2 will give you 2.5. The exception is when a function that only accepts integers receives a float. In that case, for example with 2.5, the decimal part is simply discarded, leaving us with 2. This means that it will always round down.
 
 There are also parentheses `()`, and they work not only on numbers but on other operators as well. They work just like in mathematics, with the exception that implicit multiplication, for example `2(4 + 2)`, is not supported and you'd instead have to write `2 * (4 + 2)`. The spaces are almost always optional though, and you could write `2*(4+2)`, although it is preferred for ease of reading to include the spaces. 
 
@@ -69,7 +81,7 @@ As an example, if we want to access the block _two_ blocks above the current one
 
 When we use the `u` value, it is simply an abbreviation of `this.pos + pos[0, 1]`, which is included to make it shorter to write and easier to read as it is expected that `u` will be used frequently. This means that `u + pos[0, 1]` is equivalent to `(this.pos + pos[0, 1]) + pos[0, 1]`
 
-We can, of course, use all four operators, although, keep in mind that division will still only allow for integer values by discarding the remainder. 
+We can, of course, use all four operators, although, keep in mind that functions accepting `position` arguments often require the `x` and `y` to be integers, causing float values to have their decimals discarded, effectively rounding them down. This is most common when the `position` value is used to reference a block on the block grid, for example with the `block[]` function.
 
 And, just like vectors in classical mathematics, we can multiply a vector by an integer, for example `pos[2, 4] * 3`, which gives us the result `pos[6, 12]`. This also works with division. Be careful to not multiply or divide relative positions though, for example by writing `2 * u`, as this will not multiply the _relative offset_ by 2, instead the _absolute position_ will be multiplied by 2. Since `u` = `this.pos + pos[0, 1]`, then `2 * u` = `2 * (this.pos + pos[0, 1])` = `2 * this.pos + 2 * pos[0, 1]`. The `2 * this.pos` part is the problem, and therefore you should avoid multiplying or dividing relative positions, unless you want `2 * this.pos`.
 
