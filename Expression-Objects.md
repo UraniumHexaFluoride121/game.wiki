@@ -12,6 +12,9 @@ There are many different objects that can be accessed in expressions, and some o
 
 * `hasCollision`, a boolean value representing whether this block has collision or not.
 
+### LayoutMarker
+* `pos`, a `position` object with the world coordinate that this layout marker is at.
+
 ### Position
 * `x`, a number with the `x`-value of this position
 
