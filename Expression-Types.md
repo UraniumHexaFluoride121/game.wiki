@@ -81,3 +81,34 @@ This type of expression is used by the procedural generator by `LMTUnresolvedEle
 * `rand[]`, returns a `true` or `false` value based on the probability provided. The probability should range between 0 (always returns `false`) and 1 (always returns `true`). Uses `PROCEDURAL` as it's random source.
 
      - Argument 1, a number representing the probability of returning `true`, between 0 and 1.
+
+
+***
+
+## GeneratorCondition
+
+This type of expression is used by the procedural generator by `LMTResolvedElement` to determine which `GeneratorType` it should generate as. It is evaluated by the `LayoutMarker` needing to be generated, and should always return a boolean that determines whether the specified `GeneratorType` should be picked or not. 
+
+### Predefined Values
+* `this`, the `LayoutMarker` being generated.
+
+* `region`, a `string` with the name of the region that the layout marker currently being generated is in.
+
+### Functions
+* `posOffset[]`, returns a `position` offset from the position of the layout marker currently being evaluated. 
+
+     - Argument 1, a number representing the `x`-value offset from the layout marker position.
+
+     - Argument 2, a number representing the `y`-value offset from the layout marker position.
+
+* `testCollision[]`, returns a boolean value depending on whether a hit box from a specified `from` position to a specified `to` position with a `BoundType` is colliding with the hit boxes of the surrounding `LayoutMarker` objects. Collisions follow the same rules as regular `LayoutMarker` collision checks.
+
+     - Argument 1, a `position` representing the bottom left corner of the hit box.
+
+     - Argument 2, a `position` representing the top right corner of the hit box.
+
+     - Argument 3, a `string` with the name of the `BoundType` to test the hit box against.
+
+* `rand[]`, returns a `true` or `false` value based on the probability provided. The probability should range between 0 (always returns `false`) and 1 (always returns `true`). Uses `PROCEDURAL` as it's random source.
+
+     - Argument 1, a number representing the probability of returning `true`, between 0 and 1.
