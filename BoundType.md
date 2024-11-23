@@ -7,3 +7,5 @@ When checking for collision, especially between `LayoutMarker` objects, differen
 * `obstruction`, should be a rough keep-out zone where other markers cannot generate due to it possibly getting in the way of the player, or simply risking the blocks being too close to each other, which may look odd aesthetically. Ignored collisions: 0
 
 * `overcrowding`, a bound type used to make sure that `LayoutMarker` objects don't group together too much. It allows for some grouping due to it allowing for a couple of ignored collisions, but once there are too many collision boxes, a collision will be counted if a new `LayoutMarker` if placed (assuming that the new `LayoutMarker` checks the `overcrowding` bounds). Ignored collisions: 2
+
+* `jump_validation`, used for validating and simulating player jumps. A jump is considered possible from one platform to another if the simulated player enters the `jump_validation` bounds of the platform it is trying to jump toward. Ignored collisions: 0
