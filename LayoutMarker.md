@@ -22,8 +22,8 @@ graph LR;
         Jump("Simulate player jump"):::action;
     end
 
-    LMTResolvedElement-->Blocks;
-    Blocks("Place blocks"):::action;
+    LMTResolvedElement-->Next;
+    Next("Generate next elements"):::action;
 
     classDef action color:#FFFFFF, fill:#25324C, stroke:#5184EB, stroke-dasharray: 5 5
     classDef condition color:#FFFFFF, fill:#253627, stroke:#548F58
@@ -54,7 +54,7 @@ Each of these has to have it's own json file, which is referenced to in `level.j
 
       - string `name`, the name of the `LMTResolvedElement` to resolve to, if this one is picked (required)
 
-      - string `condition`, a `ResolverCondition` (see Expression Types page) that returns `true` or `false` for whether this `LMTResolvedElement` should be picked (required)
+      - string `condition`, a `ResolverCondition` (see Expression Types page) that returns `true` or `false` for whether this `LMTResolvedElement` should be picked (optional, default value: `true`)
 
 Here's an example file with two potential `LMTResolvedElement` types. The first one is picked if the `LayoutMarker` is close to the border (using the `distanceToBorder[]` function), and the second one gets picked if the first fails:
 
@@ -66,8 +66,7 @@ Here's an example file with two potential `LMTResolvedElement` types. The first 
       "condition": "distanceToBorder[this.pos] <= 20"
     },
     {
-      "name": "island_floating",
-      "condition": "true"
+      "name": "island_floating"
     }
   ]
 }
@@ -77,24 +76,26 @@ Here's an example file with two potential `LMTResolvedElement` types. The first 
 
 ### LMTResolvedElement
 
-Once the `LayoutMarker` has been resolved into an `LMTResolvedElement` (or if it was created as one from the beginning), we must now determine the specific generation algorithm, the `GenerationType`. This is done in almost the exact same way that an unresolved element gets resolved, by using a json file (referenced to in `level.json`) that contains a list of objects, each containing the name of a `GenerationType` and a condition. The structure is exactly the same as shown above, with two differences. The first is that the list is named `generatesAs` instead of `resolvesTo`, and the second if that the condition must be in the form of a `GeneratorCondition` instead of a `ResolverCondition`. The difference in expression type means that a different set of functions and values may be available (although most should be the same), see the Expression Types page for more details.
+Once the `LayoutMarker` has been resolved into an `LMTResolvedElement` (or if it was created as one from the beginning), we must now determine the specific generation algorithm, the `GenerationType`. This is done in almost the exact same way that an unresolved element gets resolved, by using a json file (referenced to in `level.json`) that contains a list of objects, each containing the name of a `GenerationType` and a condition. The structure is exactly the same as shown above, with two differences. The first is that the list is named `generatesAs` instead of `resolvesTo`, and the second if that the condition must be in the form of a `GeneratorCondition` instead of a `ResolverCondition`. The difference in expression type means that a different set of functions and values may be available (although most should be the same), see the [Expression Types](https://github.com/UraniumHexaFluoride121/game/wiki/Expression-Types#generatorcondition) page for more details.
 
 ### GeneratorType
 
-Each `GeneratorType` represents a specific generation algorithm used to generate blocks in the world. Just like with the resolved / unresolved elements, there are also json files for `GeneratorType` types, although not necessarily all of them have json data. For the ones that do have jsons, they are referenced by `level.json`. The json files for `GeneratorType` specify the some generation parameters that can be tweaked. Since each generation algorithm is unique, they will also have slightly different json structures. Here's a list of all `GenerationType` types, along with their json structures (note that all values are required):
+Each `GeneratorType` represents a specific generation algorithm used to generate blocks in the world. Just like with the resolved / unresolved elements, there are also json files for `GeneratorType` types, although not necessarily all of them have json data. For the ones that do have jsons, they are referenced by `level.json`. The json files for `GeneratorType` specify the generation parameters that can be tweaked. Since each generation algorithm is unique, they will also have slightly different json structures. Here's a list of all `GenerationType` types, along with their json structures (note that all values are required):
 
 * `forest_branch`, generates a three-point Bézier curve, with the first being attached to the closest world border (left or right), and then up or down a random amount of blocks from the `LayoutMarker` position. The last is placed at the `LayoutMarker` position, a couple blocks to the opposite side that the first point was placed at (if the first is placed on the right wall, the last gets a left offset by a few blocks). The middle point is placed roughly halfway between the first and last, offset up or down a random amount. After creating the curve, blocks are generated if they are within a certain distance from it, with that distance decreasing toward the end, making it thicker close to the wall. This is all generated using `woodBlock` in the json. 
 
     - root (object):
 
-      - string `leafBlock`, the name of the block used for leaves
-
       - string `woodBlock`, the name of the block used for the wood
 
-* `island_test`, generates a line of blocks roughly 2-6 blocks to the left and right of the `LayoutMarker`, at the same height. Then it continues to generates more layers of blocks, each one lower down than the last, by insetting the left and right sides by up to about 3 blocks. This continues until it generates a layer with size 0 or less. Does the same thing above the initial layer, except it starts smaller, and is more likely to be inset by greater values. All of this is generated with the block specified using `block` in the json.
+      - string `generateNextPlatformAs`, the name of the `LayoutMarker` for the next platform
+
+* `island`, generates a line of blocks roughly 2-6 blocks to the left and right of the `LayoutMarker`, at the same height. Then it continues to generates more layers of blocks, each one lower down than the last, by insetting the left and right sides by up to about 3 blocks. This continues until it generates a layer with size 0 or less. Does the same thing above the initial layer, except it starts smaller, and is more likely to be inset by greater values. All of this is generated with the block specified using `block` in the json.
 
     - root (object)
 
       - int `forceAwayFromBorderProximity`, the maximum distance from the border that this `LayoutMarker` can to be for the generation to force the next `platform` to generate in the opposite direction. For example, if this is set to `10`, and the `LayoutMarker` is 5 blocks away from the left border, the next `platform` will be generated to the right of this one
 
       - string `block`, the name of the block used
+
+      - string `generateNextPlatformAs`, the name of the `LayoutMarker` for the next platform
