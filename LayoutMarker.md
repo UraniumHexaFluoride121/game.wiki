@@ -91,7 +91,7 @@ Each `GeneratorType` represents a specific generation algorithm used to generate
 
       - string `woodBlock`, the name of the block used for the wood
 
-* `island_test`, generates a line of blocks roughly 5 or so block to the left and right of the `LayoutMarker`, at the same height. Then generates the same line of blocks one block lower down, this time a couple blocks inset on the left and right. All of this is done using `block` in the json.
+* `island_test`, generates a line of blocks roughly 2-6 blocks to the left and right of the `LayoutMarker`, at the same height. Then it continues to generates more layers of blocks, each one lower down than the last, by insetting the left and right sides by up to about 3 blocks. This continues until it generates a layer with size 0 or less. Does the same thing above the initial layer, except it starts smaller, and is more likely to be inset by greater values. All of this is generated with the block specified using `block` in the json.
 
     - root (object)
 
