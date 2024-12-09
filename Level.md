@@ -42,6 +42,9 @@ The `level.json` file is where all the primary level data is stored. This includ
      - object `generationData`, an object containing the path to the files with `GeneratorType` data (required)
 
        - strings with the name of the `GeneratorType`, with the value being the path to the data for that `GeneratorType` (required, all data-containing `GeneratorType` types must be included)
+
+     - string `glyphs`, the path to the file where all the glyphs are listed (required)
+
 ***
 
 ### Example Files
@@ -82,6 +85,7 @@ A level with one level section and three blocks defined
   "generationData": {
     "forest_branch": "forest_branch.json",
     "example-generator-type": "example-generator-type.json"
-  }
+  },
+  "glyphs": "glyphs.json"
 }
 ```
