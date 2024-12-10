@@ -6,6 +6,8 @@ As an example, a 16x16 texture on applied to standard block with and `xOffset` o
 
 When specifying an `angle` in the transform, a counter-clockwise rotation of the specified number of degrees be done after applying the other transform elements. The texture will therefore always have its origin in the same position with the same dimensions, no matter the rotation.
 
+An optional `colorFactor` can be specified to multiply the colour of the texture. This can be useful to quickly create colour variations of a texture, as several texture assets can be created of a single image, each with different colour modifiers. The `colorFactor` is specified per-channel, meaning that the red, green and blue channels each get their own multiplier.
+
 ***
 
 ### Structure
@@ -24,6 +26,14 @@ When specifying an `angle` in the transform, a counter-clockwise rotation of the
 
        - float `angle`, the counter-clockwise angle to rotate the texture by, in degrees (optional, default value: 0)
 
+     - object `colorFactor`, contains the multipliers used for each colour channel (optional)
+
+       - float `r`, the multiplier for the red channel (optional, default value: 1)
+
+       - float `g`, the multiplier for the green channel (optional, default value: 1)
+
+       - float `r`, the multiplier for the blue channel (optional, default value: 1)
+
 ***
 
 ### Example Files
@@ -41,6 +51,17 @@ Image with `xOffset` and `yScale`:
   "transform": {
     "xOffset": 6,
     "yScale": 1.5
+  }
+}
+```
+
+Image with a red tint, achieved by reducing the amount of green and blue:
+```json
+{
+  "path": "example-folder/example-image.png",
+  "colorFactor": {
+    "g": 0.8,
+    "b": 0.8
   }
 }
 ```
@@ -98,6 +119,14 @@ Notice that when referencing, we reference a specific image by adding `#example-
        - float `yScale` (optional, default value: 1)
 
        - float `angle`, the counter-clockwise angle to rotate the texture by, in degrees (optional, default value: 0)
+
+     - object `colorFactor`, contains the multipliers used for each colour channel (optional)
+
+       - float `r`, the multiplier for the red channel (optional, default value: 1)
+
+       - float `g`, the multiplier for the green channel (optional, default value: 1)
+
+       - float `r`, the multiplier for the blue channel (optional, default value: 1)
 
 ***
 
