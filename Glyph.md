@@ -5,7 +5,7 @@ The glyph is expected to be a `TextureAsset` (even if it theoretically supports 
 
 Certain larger glyphs that need to appear partially below the line of text can use a y-offset on the `TextureAsset` to move the image down. The same can be done for glyphs that need more than the normal amount of margin. If only a small amount of extra margin is needed, a simple increase to the `width` should be sufficient. This method will, however, start to become problematic if a lot of margin is required, because the `width` only adds margin to the right. An x-offset can be used in conjunction with a width increase can solve this.
 
-For glyphs that don't require a colour, such as alphanumeric characters, it is recommended to make them white, as the colour can then be modified using `colourFactor` in `TextureAsset` to easily change the colour. 
+For glyphs that don't require a colour, such as alphanumeric characters, it is recommended to make them white, as the colour can then be modified using `colorFactor` in `TextureAsset` to easily change the colour. 
 
 As mentioned previously, it is expected that the glyph `Renderable` be a `TextureAsset`, but that other types are supported. Not all types are fully supported though, here's a list of how different types may behave differently:
 
