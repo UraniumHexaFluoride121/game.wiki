@@ -10,3 +10,5 @@ Here's the current list of render order values, where the values higher up are r
 * `player`, used for the player
 
 * `block`, used for most static blocks
+
+* `ui`, used for UI elements. Note that UI elements always render after blocks, regardless of render order
