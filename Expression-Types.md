@@ -52,6 +52,20 @@ As detailed in the `Expression` tutorial page, `ConnectedTexture` expressions ar
 
      - All subsequent arguments (optional), accepts an arbitrary number of `string` arguments containing the name of the `ObjectLayer` to check. If any of the specified layers contain a block with collision, will return `true`. If no such arguments specifying layers are provided, will check all layers for blocks.
 
+* Property functions. There are certain blocks that can have various properties assigned to them. These can then be accessed through `ConnectedTexture` to change the appearance of the block based on the properties the block has. Each value type (int, string...) has its own function for getting properties of that type. The properties are accessed by name (a string). If the block does not have the property of the name specified, or if it does, but of the wrong type (if you try to access a integer property using the string property function), it will return `null`. Here are the different functions for accessing properties of different types:
+
+  * `intProperty[]`, a function that retrieves an integer property from a active block. 
+
+     - Argument 1, a string, the name of the property to retrieve
+
+  * `booleanProperty[]`, a function that retrieves a boolean property from a active block. 
+
+     - Argument 1, a string, the name of the property to retrieve
+
+  * `stringProperty[]`, a function that retrieves a string property from a active block. 
+
+     - Argument 1, a string, the name of the property to retrieve
+
 ***
 
 ## ResolverCondition
