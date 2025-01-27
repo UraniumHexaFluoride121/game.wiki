@@ -6,7 +6,7 @@ As an example, a 16x16 texture on applied to standard block with and `xOffset` o
 
 When specifying an `angle` in the transform, a counter-clockwise rotation of the specified number of degrees be done after applying the other transform elements. The texture will therefore always have its origin in the same position with the same dimensions, no matter the rotation.
 
-An optional `colorFactor` can be specified to multiply the colour of the texture. This can be useful to quickly create colour variations of a texture, as several texture assets can be created of a single image, each with different colour modifiers. The `colorFactor` is specified per-channel, meaning that the red, green and blue channels each get their own multiplier.
+An optional `colorFactor` can be specified to multiply the colour of the texture. This can be useful to quickly create colour variations of a texture, as several texture assets can be created of a single image, each with different colour modifiers. The `colorFactor` is specified per-channel, meaning that the red, green, blue and alpha channels each get their own multiplier.
 
 ***
 
@@ -33,6 +33,8 @@ An optional `colorFactor` can be specified to multiply the colour of the texture
        - float `g`, the multiplier for the green channel (optional, default value: 1)
 
        - float `r`, the multiplier for the blue channel (optional, default value: 1)
+
+       - float `a`, the multiplier for the alpha channel (optional, default value: 1)
 
 ***
 
@@ -127,6 +129,8 @@ Notice that when referencing, we reference a specific image by adding `#example-
        - float `g`, the multiplier for the green channel (optional, default value: 1)
 
        - float `r`, the multiplier for the blue channel (optional, default value: 1)
+
+       - float `a`, the multiplier for the blue channel (optional, default value: 1)
 
 ***
 
