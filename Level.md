@@ -15,6 +15,12 @@ The `level.json` file is where all the primary level data is stored. This includ
 
          - integer `heightOffset`, the number of blocks above the ground to place the level section (required, must be >= 0)
 
+     - object `spawnLocation`, an object that specifies the `x` and `y` coordinates to spawn new players at (required)
+
+       - float `x` (required)
+
+       - float `y` (required)
+
      - array `blocks`, a list of strings with the path to the block definitions (required)
 
        - strings containing the block definition files
@@ -43,49 +49,18 @@ The `level.json` file is where all the primary level data is stored. This includ
 
        - strings with the name of the `GeneratorType`, with the value being the path to the data for that `GeneratorType` (required, all data-containing `GeneratorType` types must be included)
 
+     - object `uiAssets`, includes a list of values with the paths to `TextureAssets` used for the UI. The name of the value defines which UI asset the `TextureAsset` should be used for. Here's the list of current assets, but it may quickly end up being out of date:
+
+       - `seed_selector`, the box on the start screen to select the seed
+       - `time_h`, the portion of the time tracker that shows the number of hours
+       - `time_m`, the portion of the time tracker that shows the number of minutes
+       - `time_s`, the portion of the time tracker that shows the number of seconds
+       - `time_ms`, the portion of the time tracker that shows the number of milliseconds
+
      - string `glyphs`, the path to the file where all the glyphs are listed (required)
 
 ***
 
 ### Example Files
 
-A level with one level section and three blocks defined
-
-```json
-{
-  "insertedSections": [
-    {
-      "path": "example-level-section.json",
-      "heightOffset": 5
-    }
-  ],
-  "blocks": [
-    "player.json",
-    "example-block-1.json",
-    "example-block-2.json"
-  ],
-  "regionTypes": [
-    {
-      "name": "example-region-name"
-    }
-  ],
-  "regions": [
-    {
-      "name": "example-region-name",
-      "min": 50,
-      "max": 150
-    }
-  ],
-  "layoutMarkerData": {
-    "platform": "platform.json",
-
-    "island_attached": "island_attached.json",
-    "island_floating": "island_floating.json"
-  },
-  "generationData": {
-    "forest_branch": "forest_branch.json",
-    "example-generator-type": "example-generator-type.json"
-  },
-  "glyphs": "glyphs.json"
-}
-```
+See the current `level.json` in the source code
