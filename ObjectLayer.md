@@ -10,6 +10,10 @@ Here's the current list of all `ObjectLayer`:
 
 * `dynamic` (do not use)
 
+* `grass_front`
+
+* `grass_back`
+
 * `background`
 
 * `foreground`
